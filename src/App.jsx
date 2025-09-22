@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Link } from "react-router"
+import { BrowserRouter, Routes, Route } from "react-router"
 
 import Layout from './Components/Layout'
 import Home from "./Pages/Home.jsx"
@@ -16,16 +16,16 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route element={< Layout /> }>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/vans" element={<Vans />} />
-          <Route path="/vans/:id" element={<VanItem />} />  
+        <Route path="/" element={< Layout /> }>
+          <Route index element={<Home />} />
+          <Route path="about" element={<About />} />
+          <Route path="vans" element={<Vans />} />
+          <Route path="vans/:id" element={<VanItem />} />  
 
-          <Route element={< HostLayout />} >
-            <Route path="/host" element={<Dashboard />} />
-            <Route path="/host/income" element={<Income />} />
-            <Route path="/host/reviews" element={<Reviews />} />
+          <Route path="host" element={< HostLayout />} >
+            <Route index element={<Dashboard />} />
+            <Route path="income" element={<Income />} />
+            <Route path="reviews" element={<Reviews />} />
           </Route>
         </Route>
       </Routes>
