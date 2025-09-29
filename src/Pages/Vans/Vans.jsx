@@ -15,7 +15,7 @@ export default function Vans(){
     const allVans = vans.map(van => {
         return (
                 <article className="van-item" key={van.id}>
-                <Link to={`/vans/${van.id}`}>
+                <span></span>← <Link to={`/vans/${van.id}`}>
                 <img src={van.imageUrl} alt="Image of a Van" />
                 <div className="content">
                     <div className="basic-info">
@@ -29,11 +29,11 @@ export default function Vans(){
         )
     })
     return (
-        <div>
+        <main>
             <h1>Explore our van Options</h1>
-            <main className="van-container">
+            <div className="van-container">
                 {allVans}
-            </main>
-        </div>
+            </div>
+        </main>
     )
 }

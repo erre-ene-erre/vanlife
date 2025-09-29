@@ -1,12 +1,13 @@
-import { Link, Outlet } from "react-router";
+import { NavLink, Outlet } from "react-router";
 
 export default function HostLayout(){
     return (
         <>
             <nav className="host-nav">
-                <Link to='/host'>Dashboard</Link>
-                <Link to='/host/income'>Income</Link>
-                <Link to='/host/reviews'>Reviews</Link>
+                <NavLink end to='.'>Dashboard</NavLink>
+                <NavLink to='income'>Income</NavLink>
+                <NavLink to='vans'>Vans</NavLink>
+                <NavLink to='reviews'>Reviews</NavLink>
             </nav>
             <Outlet />
         </>

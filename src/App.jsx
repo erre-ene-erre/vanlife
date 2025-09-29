@@ -9,6 +9,8 @@ import VanItem from "./Pages/Vans/VanItem.jsx"
 import HostLayout from "./Components/HostLayout.jsx"
 import Dashboard from "./Pages/Host/Dashboard.jsx"
 import Reviews from "./Pages/Host/Reviews.jsx"
+import HostVans from "./Pages/Host/HostVans.jsx"
+import HostVanItem from "./Pages/Host/HostVanItem.jsx"
 import Income from "./Pages/Host/Income.jsx"
 
 function App() {
@@ -25,6 +27,8 @@ function App() {
           <Route path="host" element={< HostLayout />} >
             <Route index element={<Dashboard />} />
             <Route path="income" element={<Income />} />
+            <Route path="vans" element={<HostVans />} />
+            <Route path="vans/:id" element={<HostVanItem />} />
             <Route path="reviews" element={<Reviews />} />
           </Route>
         </Route>

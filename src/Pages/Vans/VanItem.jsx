@@ -13,7 +13,7 @@ export default function VanItem(){
         })
     }, [params.id])
     return (
-         <div className="van-detail-container">
+         <main className="van-detail-container">
             {van ? (
                 <div className="van-detail">
                     <img src={van.imageUrl} />
@@ -25,6 +25,6 @@ export default function VanItem(){
                     <button className="link-button">Rent this van</button>
                 </div>
             ) : <h2>Loading...</h2>}
-        </div>
+        </main>
     )
 }
