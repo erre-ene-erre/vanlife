@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { useParams, Link } from "react-router"
+import { useParams, Link, Outlet, NavLink } from "react-router"
 
 export default function HostVanItem(){
     const params = useParams()
@@ -27,16 +27,11 @@ export default function HostVanItem(){
                         </div>
                     </div>
                     <nav>
-                        <li>Details</li>
-                        <li>Pricing</li>
-                        <li>Photos</li>
+                        <NavLink to="." end className={({isActive}) => isActive ? "active" : null}>Details</NavLink>
+                        <NavLink to="pricing" className={({isActive}) => isActive ? "active" : null}>Pricing</NavLink>
+                        <NavLink to ="photos" className={({isActive}) => isActive ? "active" : null}>Photos</NavLink>
                     </nav>
-                    <div className="description">
-                        <p><b>Name:</b> {van.name}</p>
-                        <p><b>Category:</b> {van.type}</p>
-                        <p><b>Description:</b> {van.description}</p>
-                        <p><b>Visibility: </b> Public</p>
-                    </div>                    
+                    < Outlet context={van} />                  
                 </article>
             ) : <h2>Loading...</h2>}
         </main>

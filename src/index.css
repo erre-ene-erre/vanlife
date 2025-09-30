@@ -323,8 +323,22 @@ display: flex;
 list-style-type: none;
 gap: 20px;
 }
+.host-van-detail nav a{
+  text-decoration: none;
+  color: inherit;
+}
+.host-van-detail nav a:hover{font-weight: bold; text-decoration: underline;}
+.host-van-detail nav a.active{font-weight: bold;}
 .host-van-detail .description {padding-bottom: 25px;}
 .host-van-detail .description p:first-of-type{margin-top: 0;}
+
+.host-van-detail .description.price b {font-size: 1.6rem;}
+.host-van-detail .description.gallery{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.host-van-detail .description.gallery figure{margin: 0;}
+.host-van-detail .description.gallery figure img {width: 100%; border-radius: 6px;}
 
 
 
