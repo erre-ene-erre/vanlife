@@ -1,8 +1,15 @@
 import { useEffect, useState } from "react"
-import { useParams } from "react-router"
+import { Link, useLocation, useParams } from "react-router"
 
 export default function VanItem(){
     const params = useParams()
+
+    const location = useLocation()
+    const backLink = location.state ? `..?${location.state.search}` : ".."
+
+    //using new JS optional chaining
+    const backText = location.state?.type || "all"
+
     const [van, setVan] = useState(null)
 
     useEffect(() => {
@@ -14,6 +21,11 @@ export default function VanItem(){
     }, [params.id])
     return (
          <main className="van-detail-container">
+            <Link
+                to={backLink}
+                relative="path"
+                className="back-link"
+            >&larr; <span>Back to {backText} vans</span></Link>
             {van ? (
                 <div className="van-detail">
                     <img src={van.imageUrl} />

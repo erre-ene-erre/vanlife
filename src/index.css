@@ -37,6 +37,7 @@ body {
   scrollbar-width: none;
 }
 h3{margin: 0;}
+button{font-family: "Roboto Mono", monospace; cursor: pointer;}
 
 header {
     height: 110px;
@@ -221,6 +222,19 @@ footer {
   text-align: right;
 }
 
+.filter-menu {
+  display: flex;
+  gap: 15px;
+  padding-bottom: 30px;
+}
+
+button.badge {border: none; opacity: 0.4;}
+button.badge:hover, button.badge.selected{ opacity: 1; }
+button.badge.clear:hover{ text-decoration: underline;}
+.badge.clear {
+  background-color: transparent;
+}
+
 /*** VAN DETAILS PAGE ***/
 
 .van-detail-container {
@@ -230,6 +244,7 @@ padding: 21px;
 .van-detail {
   display: flex;
   flex-direction: column;
+  padding-top: 20px;
 }
 
 .van-detail img {
