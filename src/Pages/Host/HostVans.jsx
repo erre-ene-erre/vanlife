@@ -1,15 +1,27 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router"
+import { getApiContent } from "../../apis"
 
 export default function HostVans(){
-
     const [vans, setVans] = useState([])
 
+    const [loading, setLoading] = useState(false)
+    const [error, setError] = useState(null)
+
     useEffect(() => {
-        fetch("/api/host/vans")
-        .then(res => res.json())
-        .then(data => setVans(data.vans))
-    }, [])
+            async function loadVans(){
+                setLoading(true)
+                try {
+                    const data = await getApiContent("/api/host/vans")
+                    setVans(data.vans)
+                } catch(err) {setError(err)}
+                finally {setLoading(false)}
+            }
+            loadVans()
+        }, [])
+
+    if (loading) { return <h1 aria-live="polite">Loading...</h1>}
+    if (error) { return <h1 aria-live="assertive">There was an error: {error.message}</h1>}
 
     const allHostVans = vans.map(van => {
         return (
@@ -28,9 +40,7 @@ export default function HostVans(){
     return (
         <main className="host-vans-container">
             <h1>Your Listed Vans</h1>
-            {vans.length > 0 ?
-            allHostVans : <h2>Loading...</h2> 
-        }
+            { allHostVans }
         </main>
     )
 }

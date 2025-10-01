@@ -19,6 +19,7 @@ export default function VanItem(){
             setVan(data.vans)
         })
     }, [params.id])
+    
     return (
          <main className="van-detail-container">
             <Link

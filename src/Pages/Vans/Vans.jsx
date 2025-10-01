@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link, useSearchParams } from "react-router"
+import { getVans } from "../../apis"
 
 export default function Vans(){
     const [ searchParams, setSearchParams] = useSearchParams()
@@ -7,12 +8,28 @@ export default function Vans(){
 
     const [vans, setVans] = useState([])
 
+    const [loading, setLoading] = useState(false)
+    const [error, setError] = useState(null)
+
+    // useEffect(() => {
+    //     fetch('api/vans')
+    //     .then(res => res.json())
+    //     .then(data => {
+    //         setVans(data.vans)
+    //     })
+    // }, [])
+    //normal api fetch above, below it is with error handling and async info
+
     useEffect(() => {
-        fetch('api/vans')
-        .then(res => res.json())
-        .then(data => {
-            setVans(data.vans)
-        })
+        async function loadVans(){
+            setLoading(true)
+            try {
+                const data = await getVans()
+                setVans(data)
+            } catch(err) {setError(err)}
+            finally {setLoading(false)}
+        }
+        loadVans()
     }, [])
 
     //This function is so that no other query is deleted, only the slected one
@@ -47,6 +64,11 @@ export default function Vans(){
             </article>            
         )
     })
+
+if (loading) { return <h1 aria-live="polite">Loading...</h1>}
+if (error) { return <h1 aria-live="assertive">There was an error: {error.message}</h1>}
+
+    
     return (
         <main>
             <h1>Explore our van Options</h1>

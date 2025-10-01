@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router"
 import Layout from './Components/Layout'
 import Home from "./Pages/Home.jsx"
 import About from "./Pages/About.jsx"
+import ErrorPage from "./Pages/404.jsx"
 import Vans from "./Pages/Vans/Vans.jsx"
 import VanItem from "./Pages/Vans/VanItem.jsx"
 
@@ -38,6 +39,7 @@ function App() {
             </Route>
             <Route path="reviews" element={<Reviews />} />
           </Route>
+          <Route path="*" element={< ErrorPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
