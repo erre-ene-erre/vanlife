@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link, useSearchParams } from "react-router"
-import { getVans } from "../../apis"
+import { getApiContent } from "../../apis"
 
 export default function Vans(){
     const [ searchParams, setSearchParams] = useSearchParams()
@@ -24,8 +24,8 @@ export default function Vans(){
         async function loadVans(){
             setLoading(true)
             try {
-                const data = await getVans()
-                setVans(data)
+                const data = await getApiContent("/api/vans")
+                setVans(data.vans)
             } catch(err) {setError(err)}
             finally {setLoading(false)}
         }

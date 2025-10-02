@@ -1,15 +1,34 @@
 import { useEffect, useState } from "react"
 import { useParams, Link, Outlet, NavLink } from "react-router"
+import { getApiContent } from "../../apis"
 
 export default function HostVanItem(){
-    const params = useParams()
+    const {id} = useParams()
+    const [loading, setLoading] = useState(false)
+    const [error, setError] = useState(null)
+
     const [van, setVan] = useState(null)
 
     useEffect(() => {
-        fetch(`/api/host/vans/${params.id}`)
-        .then(res => res.json())
-        .then(data => setVan(data.vans[0]))
-    }, [params.id])
+        async function getVan(){
+            setLoading(true)
+            try{
+                const data = await getApiContent("/api/host/vans", id)
+                setVan(data.vans[0])
+            } catch (err) {
+                setError(err)
+            } finally { setLoading(false) }
+        }
+        getVan()
+    }, id)
+
+    if (loading) {
+        return <h1>Loading...</h1>
+    }
+    
+    if (error) {
+        return <h1>There was an error: {error.message}</h1>
+    }
 
     return (
         <main className="host-van-detail-container">
