@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link, useLocation, useParams } from "react-router"
-import { getApiContent } from "../../apis"
+import { getApiContent, getItem } from "../../apis"
 
 export default function VanItem(){
     const { id } = useParams()
@@ -18,8 +18,9 @@ export default function VanItem(){
         async function loadVan() {
             setLoading(true)
             try{
-                const data = await getApiContent("/api/vans", id)
-                setVan(data.vans)
+                // const data = await getApiContent("/api/vans", id)
+                const data = await getItem(id)
+                setVan(data)
             } catch(err){
                 setError(err)
             } finally {

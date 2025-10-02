@@ -53,7 +53,7 @@ export default function Dashboard(){
                 <div className="info">
                     <h1>Welcome!</h1>
                     <p>Income last <span>30 days</span></p>
-                    <h2>$2,260</h2>
+                    <h2>$2,757</h2>
                 </div>
                 <Link to="income">Details</Link>
             </section>
@@ -63,7 +63,7 @@ export default function Dashboard(){
                 <BsStarFill className="star" />
 
                 <p>
-                    <span>5.0</span>/5
+                    <span>4.3</span>/5
                 </p>
                 <Link to="reviews">Details</Link>
             </section>

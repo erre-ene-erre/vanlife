@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link } from "react-router"
-import { getApiContent } from "../../apis"
+import { getApiContent, getCollection } from "../../apis"
 
 export default function HostVans(){
     const [vans, setVans] = useState([])
@@ -12,8 +12,9 @@ export default function HostVans(){
             async function loadVans(){
                 setLoading(true)
                 try {
-                    const data = await getApiContent("/api/host/vans")
-                    setVans(data.vans)
+                    // const data = await getApiContent("/api/host/vans")
+                    const data = await getCollection("123")
+                    setVans(data)
                 } catch(err) {setError(err)}
                 finally {setLoading(false)}
             }
