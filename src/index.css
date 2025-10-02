@@ -440,6 +440,54 @@ height: 100%;
     opacity: 0.6;
 }
 
+/* HOST REVIEWS */
+.host-reviews-container{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.host-reviews-container .top-text {
+    display: flex;
+    align-items: center;
+}
+
+.host-reviews-container .top-text > h2 {
+    font-weight: 700;
+    font-size: 32px;
+    margin: 0;
+    margin-right: 20px;
+}
+
+.host-reviews-container .top-text > p {
+    margin: 0;
+    opacity: 0.6;
+}
+
+.host-reviews-container .top-text > p span {
+    text-decoration: underline;
+    font-weight: bold;
+}
+.host-reviews-container .review {
+    margin-block: 25px;
+}
+
+.host-reviews-container .review .info {
+    display: flex;
+}
+
+.host-reviews-container .review .name {
+    margin-right: 10px;
+    font-weight: 600;
+}
+
+.host-reviews-container .review .date {
+    opacity: 0.6;
+}
+
+.host-reviews-container .review-star {
+    margin-right: 5px;
+}
+
 
 /* HOST VAN ITEM */
 .host-van-detail-container{
