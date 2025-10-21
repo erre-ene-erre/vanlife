@@ -35,7 +35,7 @@ A van rental platform (similar to Airbnb) where users can browse and list camper
 - JavaScript (ES6+)
 
 **Backend & Data:**
-- Firebase Firestore (database)
+- Firebase Firestore (read-only database for demo purposes) seeded with sample van listings
 - Mirage.js (API mocking during development)
 
 **Deployment:**
