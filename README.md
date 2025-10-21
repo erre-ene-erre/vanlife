@@ -1,6 +1,6 @@
 <img src="./public/favicon.png" width="60" />
 
-# ✧･ﾟ: ✧･ﾟ: VANLIFE (React-Router) :･ﾟ✧:･ﾟ✧
+# ✧･ﾟ: ✧･ﾟ: VANLIFE :･ﾟ✧:･ﾟ✧
 ## 2025
 
 [Live Site →](https://vanlife-erre-ene-erre.netlify.app/) 
