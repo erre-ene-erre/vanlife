@@ -5,7 +5,7 @@
 
 [Live Site →](https://vanlife-erre-ene-erre.netlify.app/) 
 
-A van rental platform (similar to Airbnb) where users can browse and list campervans for holiday rentals. Built as part of Scrimba's Advanced React course to demonstrate React Router capabilities and modern React patterns.
+A van rental platform (similar to Airbnb or Uber, somehow?) where users can browse and list campervans for holiday rentals. Built as part of Scrimba's Advanced React course to demonstrate React Router capabilities and modern React patterns.
 
 > **Note:** This is a educational project — accounts and bookings are simulated for demonstration purposes.
 
